@@ -1,6 +1,13 @@
 package dev.isnow.myapplication;
 
+import android.graphics.Color;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ListView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -8,7 +15,15 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.ArrayList;
+
 public class MainActivity extends AppCompatActivity {
+    private ArrayList<String> jezykiArrayList;
+    private ArrayAdapter<String> arrayAdapter;
+    private ListView listView;
+    private EditText editTextJezyk;
+    private Button button;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -19,6 +34,37 @@ public class MainActivity extends AppCompatActivity {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
+
+
         });
+        jezykiArrayList=new ArrayList<>();
+        jezykiArrayList.add("perl");
+        jezykiArrayList.add("Ruby");
+        jezykiArrayList.add("Kotlin");
+        jezykiArrayList.add("Go");
+        arrayAdapter=new ArrayAdapter<>(this, android.R.layout.simple_list_item_1,jezykiArrayList);
+        listView = findViewById(R.id.listajezyki);
+        listView.setAdapter(arrayAdapter);
+
+        listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                view.setBackgroundColor(Color.GREEN);
+                jezykiArrayList.remove(position);
+                arrayAdapter.notifyDataSetChanged();
+            }
+        });
+        editTextJezyk=findViewById(R.id.dodajdolisty);
+        button=findViewById(R.id.klikdodaj);
+        button.setOnClickListener(
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        String jezyk = editTextJezyk.getText().toString();
+                        jezykiArrayList.add(jezyk);
+                        arrayAdapter.notifyDataSetChanged();
+                    }
+                }
+        );
     }
 }

@@ -1,3 +1,10 @@
 <resources>
     <string name="app_name">My Application</string>
+    <string-array name="Jezyki_programowania">
+        <item>php</item>
+        <item>Java</item>
+        <item>C++</item>
+        <item>python</item>
+        <item>C#</item>
+    </string-array>
 </resources>
